@@ -30,3 +30,6 @@ Things queued "when I can", held gems/currency with a designated use, missed per
 ## Decisions
 - YYYY-MM-DD: chose X over Y, because Z.
 - Parked: option — what would reopen it.
+
+## Last check
+- YYYY-MM-DD: L<level>, <class/ascendancy>; res <...>; pool <...>; changed: <what changed since prior check>

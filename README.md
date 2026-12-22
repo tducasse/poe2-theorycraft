@@ -8,7 +8,7 @@ Pure text: no scripts, no runtime, no game data in the repo.
 
 Put this folder at `~/workspace/custom-skills/poe2-theorycraft` (so
 `skill.yaml` and `SKILL.md` sit at that root), then start a new conversation.
-Each character's plan is a plain Markdown file at `~/poe2/<name>.md`.
+Each character's plan is a Markdown file at `~/workspace/poe2/<name>.md`.
 
 ## Use
 
