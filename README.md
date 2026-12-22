@@ -1,14 +1,14 @@
 # poe2-theorycraft
 
 Minimal Muse skill: plan and babysit Path of Exile 2 characters against the
-player's own build contract, with live character data from the Savecraft MCP
-connector. Pure text: no scripts, no runtime, no game data in the repo.
+player's own plan, with live character data from the Savecraft MCP connector.
+Pure text: no scripts, no runtime, no game data in the repo.
 
 ## Install on Muse
 
 Put this folder at `~/workspace/custom-skills/poe2-theorycraft` (so
 `skill.yaml` and `SKILL.md` sit at that root), then start a new conversation.
-Character contracts live at `~/poe2-characters/<slug>/contract.json`.
+Each character's plan is a plain Markdown file at `~/poe2/<name>.md`.
 
 ## Use
 

@@ -24,5 +24,5 @@ At most ~3 archetypes, each scored against the player's stated constraints
 - What locks in (ascendancy, tree region, weapon type) vs what is reversible.
 
 Then stop and let the player choose. The chosen archetype becomes the
-contract; rejected options go in `decisions` as parked, with what would
+plan file; rejected options go in `Decisions` as parked, with what would
 reopen them.

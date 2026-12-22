@@ -1,5 +1,5 @@
 name: "poe2-theorycraft"
 title: "Path of Exile 2 Theorycraft Assistant"
-description: "Plan and babysit Path of Exile 2 characters without a build guide. Turns a fantasy and constraints into the player's own build contract, then uses their live character from the Savecraft connector to report changes, next priorities, item verdicts, next notables and diagnostics against that contract."
+description: "Plan and babysit Path of Exile 2 characters without a build guide. Turns a fantasy and constraints into the player's own build plan, then uses their live character from the Savecraft connector to report changes, next priorities, item verdicts, next notables and diagnostics against that plan."
 category: "Media"
 include_in_prompt: false
