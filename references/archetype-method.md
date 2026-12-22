@@ -5,7 +5,7 @@ Answering "what are the standard ways to play this?" without handing over a guid
 ## Evidence
 
 - In-game facts from Savecraft: `passive_tree` (nodes, ascendancy), `ground_truth`.
-- Current meta: research live (Muse search/browser on poe.ninja public pages,
+- Current meta: research live (your web search/browser on poe.ninja public pages,
   guides, patch notes). Label every claim with patch and date. Rankings in the
   first days of a patch are provisional. Keep it cheap: 2–4 targeted lookups,
   not a deep research pass; don't dump the research, just the 3 options.

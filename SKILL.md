@@ -25,7 +25,7 @@ Caveats:
 
 ## State — one plan file per character
 
-`~/workspace/poe2/<slug>.md` — plain Markdown, lowercase character name (skeleton in `templates/character.md`), outside this skill. Holds: fantasy, constraints, scaling axes and dead stats, defence, rails, queue, decisions, last check.
+`~/poe2/<slug>.md` — plain Markdown, lowercase character name (skeleton in `templates/character.md`), outside this skill. Holds: fantasy, constraints, scaling axes and dead stats, defence, rails, queue, decisions, last check.
 
 - Read it first in every flow. If a check is asked and it does not exist, retrofit: read the character, ask what they want it to do, current act/zone, trade/SSF and anything to avoid; write the plan with inferences marked *(confirm)*, then check.
 - New character with no name yet: name the file after the concept (e.g. `minion-walker.md`), rename it when the character exists.
