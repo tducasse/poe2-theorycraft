@@ -16,6 +16,7 @@ Refresh first, then read only the sections you need. Never call `create_note`, `
   - `passive_tree` — resolve the allocated `hashes` to names/types/stats; search notables/keystones/ascendancy.
   - `build_planner` — keyed by `build_id` from `pob_build`: `sections='config'` for league/penalty/buffs, `'defense'`/`'offense'` for stats, what-if deltas, nearby nodes, allocated-node audit.
   - `economy` — poe.ninja prices; pass the character's league. `ground_truth` — curated facts.
+- Live trade checks (when `economy` is not enough, e.g. pricing a specific rare or unique): Direct Trade2 API, read-only via HTTP, recipes in `references/trade-api.md`. Pick the league from `/api/trade2/data/leagues`, resolve stat ids live from `/api/trade2/data/stats`, one search + one fetch per check. Rate-limited: do not loop.
 
 Caveats:
 - Not live: data is from the last refresh. Refresh before any check.
@@ -49,7 +50,12 @@ Caveats:
 5. Update the plan file: last check line, and queue/decisions only if something actually changed.
 
 ### Item question
-Ask for Ctrl+C text if only a screenshot; confirm the slot if it is not clear. Read the plan file and the equipped slot's exact mods from `gear`. Compare useful axes vs dead stats; check hard constraints first (requirements, caps, spirit, sockets, weapon type). Verdict: equip / keep as craft base / price-check then sell / disenchant / salvage / sell for gold. Name what equipping breaks first. One line of arithmetic; label percentage scaling, conditions and unique effects as judgement; look up a unique's effect live if the verdict depends on it. Use `economy` only when value decides. Campaign rares under a few Exalts are usually disenchant material; weigh listing time. Ask before assuming spare runes or currency.
+Ask for Ctrl+C text if only a screenshot; confirm the slot if it is not clear. Read the plan file and the equipped slot's exact mods from `gear`. Compare useful axes vs dead stats; check hard constraints first (requirements, caps, spirit, sockets, weapon type). Verdict: equip / keep as craft base / price-check then sell / disenchant / salvage / sell for gold. Name what equipping breaks first. One line of arithmetic; label percentage scaling, conditions and unique effects as judgement; look up a unique's effect live if the verdict depends on it. Use `economy` only when value decides; when the verdict turns on a specific item's market value, run the Trade2 price check below. Campaign rares under a few Exalts are usually disenchant material; weigh listing time. Ask before assuming spare runes or currency.
+
+### Price check
+1. Need the league (plan file or ask) and the item's Ctrl+C text or exact mods. Unique: search `name` (+ `type`); rare: base/category plus 2–3 decisive mods with stat ids resolved live from `/data/stats`. Use `references/trade-api.md` — do not invent stat ids or filter names.
+2. One search sorted by price ascending, then one fetch of the top ~5 online listings. Report low end and typical ask with the listed currencies, note spread/outliers; these are asking prices, not sales. If nothing matches, loosen one constraint at a time and say which.
+3. Feed the number into the item verdict (keep / sell / disenchant): listing time, fees and whether it beats what they wear count too. If HTTP tools are unavailable, say so and fall back to `economy`.
 
 ### Next notable
 Use `passive_tree` search and `build_planner` nearby nodes (config checked). Give the exact search term; give point count and path order only if the data supplies it — never invent node names or counts, otherwise say the tree UI shows the exact path. "Bank points, X is worth waiting for" is valid. Attribute travel nodes follow the plan's stated default.
@@ -68,4 +74,5 @@ Ask the current act/zone if not given. Refresh, read the defense/offense section
 
 - `references/archetype-method.md` — standard-ways-to-play-X method.
 - `references/mechanics.md` — light math buckets and verdict bands.
+- `references/trade-api.md` — live Trade2 price-check recipes (search, stat ids, fetch, rate limits).
 - `templates/character.md` — empty plan file skeleton.

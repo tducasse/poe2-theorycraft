@@ -24,4 +24,5 @@ Each character's plan is a Markdown file at `~/poe2/<name>.md`.
 - `plan a new character: I want ...`
 - `check my <character>`
 - `is this item good for <character>? <paste item text>`
+- `what is this worth? <paste item text>`
 - `next notable for <character>?`
