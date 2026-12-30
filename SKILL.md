@@ -16,7 +16,7 @@ Refresh first, then read only the sections you need. Never call `create_note`, `
   - `passive_tree` — resolve the allocated `hashes` to names/types/stats; search notables/keystones/ascendancy.
   - `build_planner` — keyed by `build_id` from `pob_build`: `sections='config'` for league/penalty/buffs, `'defense'`/`'offense'` for stats, what-if deltas, nearby nodes, allocated-node audit.
   - `economy` — poe.ninja prices; pass the character's league. `ground_truth` — curated facts.
-- Live trade checks (when `economy` is not enough, e.g. pricing a specific rare or unique): Direct Trade2 API, read-only via HTTP, recipes in `references/trade-api.md`. Pick the league from `/api/trade2/data/leagues`, resolve stat ids live from `/api/trade2/data/stats`, one search + one fetch per check. Respect the response rate-limit headers (`X-Rate-Limit-*`): stop while restricted, wait the stated window, never loop or busy-retry.
+- Live trade checks (when `economy` is not enough, e.g. pricing a specific rare or unique): Direct Trade2 API, read-only via HTTP, recipes in `references/trade-api.md`. Pick the league from `/api/trade2/data/leagues`, resolve stat ids live from `/api/trade2/data/stats` (cache them for the session), one search + one fetch per check. Avoid rate limits rather than recovering from them: validate the query before sending, no trial/parallel searches, batch fetch ids, no automatic retries; check `X-Rate-Limit-*` headers before a second call and wait while restricted or out of slots.
 
 Caveats:
 - Not live: data is from the last refresh. Refresh before any check.
@@ -55,7 +55,7 @@ Ask for Ctrl+C text if only a screenshot; confirm the slot if it is not clear. R
 ### Price check
 1. Need the league (plan file or ask) and the item's Ctrl+C text or exact mods. Unique: search `name` (+ `type`); rare: base/category plus 2–3 decisive mods with stat ids resolved live from `/data/stats`. Use `references/trade-api.md` — do not invent stat ids or filter names.
 2. One search sorted by price ascending, then one fetch of the top ~5 online listings. Report low end and typical ask with the listed currencies, note spread/outliers; these are asking prices, not sales. If nothing matches, loosen one constraint at a time and say which.
-3. Feed the number into the item verdict (keep / sell / disenchant): listing time, fees and whether it beats what they wear count too. If HTTP tools are unavailable, say so and fall back to `economy`. Before any follow-up trade2 call, check the response `X-Rate-Limit-*` headers; if restricted, wait out the stated time.
+3. Feed the number into the item verdict (keep / sell / disenchant): listing time, fees and whether it beats what they wear count too. If HTTP tools are unavailable, say so and fall back to `economy`. Make one attempt per call; before any follow-up trade2 call, check the response `X-Rate-Limit-*` counters and wait if restricted or without spare slots — never loop or auto-retry.
 
 ### Next notable
 Use `passive_tree` search and `build_planner` nearby nodes (config checked). Give the exact search term; give point count and path order only if the data supplies it — never invent node names or counts, otherwise say the tree UI shows the exact path. "Bank points, X is worth waiting for" is valid. Attribute travel nodes follow the plan's stated default.
