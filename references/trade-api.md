@@ -124,45 +124,7 @@ for r in json.load(open("/tmp/poe2-fetch.json"))["result"]:
 EOF
 ```
 
-Fetch works without `query`, but pass the search id. Fetch rate limit is tighter than search (observed policy: 12 ids / 4 s); one fetch per search is plenty.
-
-## Rate-limit headers
-
-Every trade2 response carries the live limits (observed format, one policy per endpoint):
-
-```
-X-Rate-Limit-Policy: trade-search-request-limit
-X-Rate-Limit-Rules: Ip
-X-Rate-Limit-Ip: 5:10:60,15:60:300,30:300:1800,300:21600:3600
-X-Rate-Limit-Ip-State: 4:10:0,4:60:0,4:300:0,4:21600:0
-```
-
-- Each comma-separated window is `limit:window_seconds:penalty_seconds`.
-- Each state entry is `used:window_seconds:restricted_seconds`. `restricted_seconds > 0` means that window is already blocked — stop and wait that many seconds before any call to that endpoint.
-- Search (`trade-search-request-limit`) and fetch (`trade-fetch-request-limit`) have separate policies and buckets; do not treat one call as using the other's quota.
-- Capture headers on every call (`curl -D /tmp/poe2-headers.txt` or equivalent) instead of assuming the sample numbers above still apply. Stay well under the limits (at least one slot of headroom), since other clients on the same IP share the buckets.
-- Before retrying after any error, re-read the state headers. On 429, wait the stated restriction/window (or `Retry-After` if present); never busy-retry or loop.
-
-Check the latest response headers before each call:
-
-```bash
-python3 - <<'EOF'
-import pathlib, re
-h = pathlib.Path("/tmp/poe2-headers.txt").read_text()
-for k in ("policy", "rules", "ip", "ip-state"):
-    m = re.search(rf"^x-rate-limit-{k}:\s*(.+)$", h, re.M | re.I)
-    if not m:
-        continue
-    for entry in m.group(1).strip().split(","):
-        parts = entry.split(":")
-        if k == "ip-state" and len(parts) == 3 and int(parts[2]) > 0:
-            print("BLOCKED for", parts[2], "s (window", parts[1], "s)")
-        else:
-            print(k, entry.strip())
-EOF
-```
-
-Use this check before a follow-up call; if it reports `BLOCKED`, stop and wait instead of sending the request.
+Fetch works without `query`, but pass the search id. Fetch rate limit is tighter than search (observed policy: 12 ids / 4 s); one fetch per search is plenty. On 429/error, stop and retry later — do not loop.
 
 ## Reading price
 
